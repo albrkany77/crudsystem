@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUDS</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a, #020617);
+            color: #e5e7eb;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 10px 40px;
+        }
+
+        .owner-name{
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .owner-name span{
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            color: #e5e7eb;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.7);
+        }
+
+        .crud{
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .head{
+            text-align: center;
+            text-transform: uppercase;
+            margin: 10px 0 20px;
+        }
+
+        .head h2{
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+            color: #f9fafb;
+        }
+
+        .head p{
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        .card{
+            background: rgba(15, 23, 42, 0.95);
+            border-radius: 18px;
+            padding: 18px 16px 20px;
+            box-shadow: 0 18px 35px rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            margin-bottom: 18px;
+        }
+
+        .inputs input{
+            width: 100%;
+            height: 38px;
+            outline: none;
+            border: 1px solid #1f2937;
+            background: #020617;
+            margin: 6px 0;
+            border-radius: 10px;
+            padding: 7px 10px;
+            color: #e5e7eb;
+            font-size: 14px;
+            transition: 0.2s ease-in-out;
+        }
+
+        .inputs input:focus{
+            background: #020617;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .price{
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        .price input{
+            flex: 1;
+        }
+
+        #total{
+            min-width: 90px;
+            text-align: center;
+            background: #1f2937;
+            padding: 6px 8px;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #e5e7eb;
+            border: 1px solid #111827;
+            transition: 0.2s;
+        }
+
+        #total::before{
+            content: 'TOTAL: ';
+            font-weight: 600;
+        }
+
+        button{
+            width: 100%;
+            height: 38px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: #0b1120;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-top: 8px;
+            transition: 0.25s;
+            box-shadow: 0 12px 20px rgba(8, 47, 73, 0.8);
+        }
+
+        button:hover{
+            transform: translateY(-1px);
+            box-shadow: 0 16px 25px rgba(8, 47, 73, 0.9);
+            letter-spacing: 1px;
+        }
+
+        .btnsearch{
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btnsearch button{
+            width: 50%;
+            height: 34px;
+            font-size: 13px;
+        }
+
+        #deleteall{
+            margin: 15px 0 5px;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        table th,
+        table td{
+            padding: 8px 6px;
+            border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+            white-space: nowrap;
+        }
+
+        table th{
+            text-transform: uppercase;
+            font-size: 12px;
+            color: #9ca3af;
+            background: #020617;
+        }
+
+        tbody tr:nth-child(even){
+            background: rgba(15, 23, 42, 0.7);
+        }
+
+        tbody tr:hover{
+            background: rgba(30, 64, 175, 0.65);
+        }
+
+        #update{
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #022c22;
+            height: 30px;
+        }
+
+        #delete{
+            background: linear-gradient(135deg, #fb7185, #e11d48);
+            color: #fdf2f8;
+            height: 30px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="owner-name">
+        <span>محمد عبد الكريم البركاني</span>
+    </div>
+
+    <div class="crud">
+        <div class="head">
+            <h2>Product CRUD System</h2>
+            <p>Project Management</p>
+        </div>
+
+        <div class="card">
+            <div class="inputs">
+                <input type="text" id="title" placeholder="Product Title">
+                <div class="price">
+                    <input onkeyup="getTotal()" type="number" id="price" placeholder="Price">
+                    <input onkeyup="getTotal()" type="number" id="taxes" placeholder="Taxes">
+                    <input onkeyup="getTotal()" type="number" id="ads" placeholder="Ads">
+                    <input onkeyup="getTotal()" type="number" id="discount" placeholder="Discount">
+                    <small id="total">0</small>
+                </div>
+                <input type="number" id="count" placeholder="Count">
+                <input type="text" id="category" placeholder="Category">
+                <button id="submit">Create</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="inputs">
+                <input onkeyup="searchdata(this.value)" type="text" id="search" placeholder="Search">
+                <div class="btnsearch">
+                    <button onclick="getsearchmood(this.id)" id="searchtitle">Search by Title</button>
+                    <button onclick="getsearchmood(this.id)" id="searchcategory">Search by Category</button>
+                </div>
+            </div>
+
+            <div id="deleteall"></div>
+
+            <table>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Price</th>
+                    <th>Taxes</th>
+                    <th>Ads</th>
+                    <th>Discount</th>
+                    <th>Total</th>
+                    <th>Category</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+                </tr>
+                <tbody id="tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let title = document.getElementById('title');
+        let price = document.getElementById('price');
+        let taxes = document.getElementById('taxes');
+        let ads = document.getElementById('ads');
+        let discount = document.getElementById('discount');
+        let total = document.getElementById('total');
+        let count = document.getElementById('count');
+        let category = document.getElementById('category');
+        let submit = document.getElementById('submit');
+
+        let mood = 'create';
+        let tmp;
+
+        function getTotal() {
+            if (price.value != '') {
+                let result = (+price.value + +taxes.value + +ads.value) - +discount.value;
+                total.innerHTML = result;
+            } else {
+                total.innerHTML = '';
+            }
+        }
+
+        let datapro;
+        if (localStorage.product != null) {
+            datapro = JSON.parse(localStorage.product)
+        } else {
+            datapro = [];
+        }
+
+        submit.onclick = function () {
+            let newpro = {
+                title: title.value.toLowerCase(),
+                price: price.value,
+                taxes: taxes.value,
+                ads: ads.value,
+                discount: discount.value,
+                total: total.innerHTML,
+                count: count.value,
+                category: category.value.toLowerCase(),
+            }
+
+            if (title.value != '' && price.value != '' && category.value != '' && newpro.count <= 100) {
+
+                if (mood === 'create') {
+                    if (newpro.count > 1) {
+                        for (let i = 0; i < newpro.count; i++) {
+                            datapro.push(newpro);
+                        }
+                    } else {
+                        datapro.push(newpro);
+                    }
+                } else {
+                    datapro[tmp] = newpro;
+                    mood = 'create';
+                    submit.innerHTML = 'Create';
+                    count.style.display = 'block';
+                }
+
+                clearData();
+            }
+
+            localStorage.setItem('product', JSON.stringify(datapro));
+            showData();
+        }
+
+        function clearData() {
+            title.value = '';
+            price.value = '';
+            taxes.value = '';
+            ads.value = '';
+            discount.value = '';
+            total.innerHTML = '';
+            count.value = '';
+            category.value = '';
+        }
+
+        function showData() {
+            getTotal();
+            let table = '';
+            for (let i = 0; i < datapro.length; i++) {
+                table += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${datapro[i].title}</td>
+                    <td>${datapro[i].price}</td>
+                    <td>${datapro[i].taxes}</td>
+                    <td>${datapro[i].ads}</td>
+                    <td>${datapro[i].discount}</td>
+                    <td>${datapro[i].total}</td>
+                    <td>${datapro[i].category}</td>
+                    <td><button onclick="updateData(${i})" id="update">Update</button></td>
+                    <td><button onclick="deleteData(${i})" id="delete">Delete</button></td>
+                </tr>`;
+            }
+
+            document.getElementById('tbody').innerHTML = table;
+
+            let btndelete = document.getElementById('deleteall');
+            if (datapro.length > 0) {
+                btndelete.innerHTML = `<button onclick="deleteAll()">Delete All (${datapro.length})</button>`;
+            } else {
+                btndelete.innerHTML = '';
+            }
+        }
+
+        showData();
+
+        function deleteData(i) {
+            datapro.splice(i, 1);
+            localStorage.product = JSON.stringify(datapro);
+            showData();
+        }
+
+        function deleteAll() {
+            localStorage.clear();
+            datapro.splice(0);
+            showData();
+        }
+
+        function updateData(i) {
+            title.value = datapro[i].title;
+            price.value = datapro[i].price;
+            taxes.value = datapro[i].taxes;
+            ads.value = datapro[i].ads;
+            discount.value = datapro[i].discount;
+            getTotal();
+            count.style.display = 'none';
+            category.value = datapro[i].category;
+            submit.innerHTML = 'Update';
+            mood = 'update';
+            tmp = i;
+            scroll({ top: 0, behavior: 'smooth' });
+        }
+
+        let searchmood = 'title';
+
+        function getsearchmood(id) {
+            let search = document.getElementById('search');
+            if (id == 'searchtitle') {
+                searchmood = 'title';
+            } else {
+                searchmood = 'category';
+            }
+
+            search.placeholder = 'Search By ' + searchmood;
+            search.focus();
+            search.value = '';
+            showData();
+        }
+
+        function searchdata(value) {
+            let table = '';
+            for (let i = 0; i < datapro.length; i++) {
+
+                if (searchmood == 'title') {
+                    if (datapro[i].title.includes(value.toLowerCase())) {
+                        table += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${datapro[i].title}</td>
+                            <td>${datapro[i].price}</td>
+                            <td>${datapro[i].taxes}</td>
+                            <td>${datapro[i].ads}</td>
+                            <td>${datapro[i].discount}</td>
+                            <td>${datapro[i].total}</td>
+                            <td>${datapro[i].category}</td>
+                            <td><button onclick="updateData(${i})" id="update">Update</button></td>
+                            <td><button onclick="deleteData(${i})" id="delete">Delete</button></td>
+                        </tr>`;
+                    }
+                } else {
+                    if (datapro[i].category.includes(value.toLowerCase())) {
+                        table += `
+                        <tr>
+                            <td>${i + 1}</td>
+                            <td>${datapro[i].title}</td>
+                            <td>${datapro[i].price}</td>
+                            <td>${datapro[i].taxes}</td>
+                            <td>${datapro[i].ads}</td>
+                            <td>${datapro[i].discount}</td>
+                            <td>${datapro[i].total}</td>
+                            <td>${datapro[i].category}</td>
+                            <td><button onclick="updateData(${i})" id="update">Update</button></td>
+                            <td><button onclick="deleteData(${i})" id="delete">Delete</button></td>
+                        </tr>`;
+                    }
+                }
+            }
+
+            document.getElementById('tbody').innerHTML = table;
+        }
+    </script>
+
+</body>
+
+</html>
